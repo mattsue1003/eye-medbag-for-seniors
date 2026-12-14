@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藥袋看袂清？</title>
+<meta name="claude:search" content="給視力不好的長輩上課用的大字網頁簡報，主題是「藥袋看袂清？來認捌視力的變化」。每頁一個大標題、一張大圖：可調字體、對比、光線的藥袋、報紙與階梯，街景模擬白內障、青光眼、黃斑部病變與糖尿病視網膜病變輕中重度，以及大按鈕的紀錄卡、圖卡辨識題與看診提問練習。黃黑粗框海報風格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  台灣白話、一頁一件事；給眼睛不好的長輩，字少、字大
+   IDEA   藥袋、報紙、樓梯——長輩每天會看的東西，變成可以調的大畫面
+   PICTURE 每頁一張大圖或一排大圖示，文字只當標籤
+   COLOUR & TYPE 紙白、墨黑、警示黃，紅色只給「要就醫」；Noto Sans TC 900，內文至少 22px
+   LAYOUT 所有尺寸跟著螢幕寬高（--u）縮放，投影一頁一滿版；手機改上下堆疊 */
+:root{
+  color-scheme:light;
+  --u:min(1vw, 1.78vh);
+  --paper:#FFFDF6; --ink:#111;
+  --yellow:#F6ED00; --soft:#FFF9B8; --orange:#F15A29; --green:#0E9A58; --red:#D7261E;
+  --line:#111; --b:4px solid var(--line); --sh:6px 6px 0 var(--line);
+  --r:20px; --pad:clamp(16px,4vw,64px); --top:max(64px, calc(var(--u)*6.2));
+  --t:max(34px, calc(var(--u)*5.2));
+  --f:max(22px, calc(var(--u)*2.3));
+  --s:max(18px, calc(var(--u)*1.7));
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory; scroll-behavior:smooth}
+@media (max-width:900px){html{scroll-snap-type:none}}
+body{margin:0; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:var(--paper); font-size:var(--f); line-height:1.4; font-weight:700; overflow-x:clip}
+h1,h2,h3{margin:0; font-weight:900; line-height:1.12; text-wrap:balance}
+p{margin:0} a{color:inherit} img{max-width:100%; display:block}
+button{font:inherit; cursor:pointer; color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:4px solid var(--orange); outline-offset:3px}
+.mark{background:linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 94%, transparent 94%)}
+.dark .mark{background:none; color:var(--yellow)}
+.ic{width:1em; height:1em; display:inline-block; flex:none}
+
+.topbar{position:fixed; inset:0 0 auto 0; z-index:50; height:var(--top); display:flex; align-items:center; gap:12px; padding:0 var(--pad); background:rgba(255,253,246,.95); border-bottom:var(--b)}
+.brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:var(--s); white-space:nowrap; text-decoration:none}
+.brand .logo{width:1.9em; height:1.9em; border:3px solid var(--line); border-radius:10px; background:var(--yellow); display:grid; place-items:center; color:var(--ink); font-size:1.1em}
+.spacer{flex:1}
+.counter{font-weight:900; font-variant-numeric:tabular-nums; font-size:var(--s); white-space:nowrap}
+.tbtn{display:inline-flex; align-items:center; gap:6px; background:#fff; color:var(--ink); border:3px solid var(--line); border-radius:999px; padding:4px 18px; min-height:48px; font-weight:900; font-size:var(--s); box-shadow:3px 3px 0 var(--line); white-space:nowrap; text-decoration:none}
+.tbtn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--line)}
+.tbtn.yl{background:var(--yellow)} .tbtn.on{background:var(--ink); color:var(--yellow)}
+@media (max-width:720px){ .tbtn .t,.brand .bt{display:none} }
+.dots{position:fixed; right:12px; top:50%; transform:translateY(-50%); z-index:40; display:flex; flex-direction:column; gap:8px}
+.dots a{width:14px; height:14px; border-radius:50%; border:2px solid var(--line); background:#fff; display:block}
+.dots a.on{background:var(--yellow)}
+@media (max-width:900px){.dots{display:none}}
+
+.slide{position:relative; min-height:100svh; scroll-snap-align:start; display:flex; align-items:center; padding:calc(var(--top) + 2.5vh) var(--pad) 3vh; overflow:hidden}
+.slide.light{background:var(--paper)}
+.slide.dark{background:var(--ink); color:#fff}
+.wrap{position:relative; width:100%; max-width:1500px; margin:0 auto}
+h1.hero{font-size:calc(var(--t)*1.35)}
+h2.title{font-size:var(--t); margin-bottom:calc(var(--u)*2.2)}
+.sub{font-size:var(--f); font-weight:700; margin-top:calc(var(--u)*1.5)}
+.row2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:calc(var(--u)*3); align-items:center}
+@media (max-width:900px){.row2{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex; align-items:center; gap:10px; font-weight:900; font-size:var(--f); color:var(--ink); background:var(--yellow); border:var(--b); border-radius:999px; padding:.3em 1.2em; min-height:56px; text-decoration:none; box-shadow:var(--sh)}
+.pill.ghost{background:#fff}
+.pill:active{transform:translate(3px,3px); box-shadow:2px 2px 0 var(--line)}
+
+.tiles{display:grid; gap:calc(var(--u)*2.2); grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{background:#fff; color:var(--ink); border:var(--b); border-radius:var(--r); box-shadow:var(--sh); padding:calc(var(--u)*2) calc(var(--u)*1.6); display:flex; flex-direction:column; align-items:center; text-align:center; gap:calc(var(--u)*1)}
+.dark .tile{box-shadow:6px 6px 0 var(--yellow)}
+.tile .big{font-size:calc(var(--u)*8); line-height:1; display:grid; place-items:center; width:1.5em; height:1.5em; border-radius:50%; background:var(--yellow); border:var(--b)}
+.tile .big .ic{width:.62em; height:.62em}
+.tile.red{border-color:var(--red)} .tile.red .big{background:var(--red); color:#fff; border-color:var(--red)}
+.tile h3{font-size:calc(var(--f)*1.25)}
+.tile p{font-size:var(--f); font-weight:700}
+
+.when{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(var(--u)*2.2)}
+@media (max-width:900px){.when{grid-template-columns:minmax(0,1fr)}}
+.when .tile .big{font-size:calc(var(--u)*6)}
+.when .tile{gap:calc(var(--u)*.6)}
+.when .tile b{display:block; font-size:calc(var(--t)*.9); line-height:1.1}
+.alarm{margin-top:calc(var(--u)*2); display:flex; align-items:center; gap:calc(var(--u)*1.6); background:var(--red); color:#fff; border:var(--b); border-radius:var(--r); padding:calc(var(--u)*1.4) calc(var(--u)*2); font-size:calc(var(--f)*1.1); font-weight:900; box-shadow:var(--sh)}
+.alarm .ic{width:1.6em; height:1.6em}
+
+.lab{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:calc(var(--u)*2.6); align-items:center}
+@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative; width:min(100%, calc((100svh - var(--top) - 7vh - var(--t) - var(--u)*4) * 4 / 3)); margin:0 auto; aspect-ratio:4/3; border:var(--b); border-radius:var(--r); box-shadow:var(--sh); overflow:hidden; background:#6b5a45}
+.stage .scn{position:absolute; inset:0; display:grid; place-items:center; transition:filter .25s}
+.stage .layer2{position:absolute; inset:0; pointer-events:none; transition:background .25s}
+.items{display:flex; gap:12px; margin-bottom:calc(var(--u)*1.2)}
+.items button{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; border:var(--b); border-radius:16px; background:#fff; padding:6px; font-weight:900; font-size:var(--f); box-shadow:4px 4px 0 var(--line)}
+.items button .ic{width:1.2em; height:1.2em}
+.items button.on{background:var(--yellow)}
+.ctl{display:grid; gap:calc(var(--u)*.9)}
+.crow{display:grid; grid-template-columns:3em repeat(3,minmax(0,1fr)); gap:10px; align-items:center}
+.crow>b{font-size:var(--s); text-align:center; line-height:1.1}
+.crow button{border:3px solid var(--line); border-radius:14px; background:#fff; min-height:max(48px, calc(var(--u)*5)); display:grid; place-items:center; font-weight:900; box-shadow:3px 3px 0 var(--line); padding:4px}
+.crow button.on{background:var(--yellow); outline:4px solid var(--ink); outline-offset:-1px}
+.crow button .ic{width:1.4em; height:1.4em}
+.face{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:calc(var(--u)*1); font-size:calc(var(--f)*1.15); font-weight:900}
+.face .ic{width:1.8em; height:1.8em}
+.bag{width:86%; height:86%; border-radius:8px; padding:6% 7%; box-shadow:0 12px 26px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:.5em; overflow:hidden; transform:rotate(-1.5deg); line-height:1.35}
+.bag .hd{display:flex; justify-content:space-between; align-items:baseline; border-bottom:3px solid currentColor; padding-bottom:.25em; font-weight:900}
+.bag .hd b{font-size:1.6em; letter-spacing:.3em}
+.bag .big{font-size:1.25em; font-weight:900}
+.bag .fine{margin-top:auto; font-size:.7em}
+.news{width:90%; height:88%; padding:5% 6%; box-shadow:0 12px 26px rgba(0,0,0,.35); overflow:hidden; font-family:"PMingLiU","Songti TC",serif; transform:rotate(1deg); line-height:1.5}
+.news .mast{border-bottom:4px double currentColor; font-weight:900; font-size:.8em; padding-bottom:.2em; margin-bottom:.4em}
+.news h4{margin:0 0 .35em; font-size:1.6em; line-height:1.2; font-weight:900}
+.news p{margin:0 0 .4em}
+.stairs{width:100%; height:100%; display:block}
+
+.vs{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:calc(var(--u)*3)}
+@media (max-width:900px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs .col{border:var(--b); border-radius:var(--r); box-shadow:var(--sh); padding:calc(var(--u)*1.8); background:var(--soft)}
+.vs .col.red{background:#fff; border-color:var(--red); box-shadow:6px 6px 0 var(--red)}
+.vs .col>h3{font-size:calc(var(--f)*1.35); display:flex; align-items:center; gap:12px; margin-bottom:calc(var(--u)*1.4)}
+.vs .col>h3 .ic{width:1.5em; height:1.5em}
+.vs .col.red>h3{color:var(--red)}
+.vs ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:calc(var(--u)*1.2)}
+.vs li{background:#fff; border:3px solid var(--line); border-radius:16px; padding:calc(var(--u)*1.1); display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; font-size:var(--f); font-weight:900; line-height:1.2}
+.vs li .ic{width:2.2em; height:2.2em}
+.vs .col.red li{border-color:var(--red)} .vs .col.red li .ic{color:var(--red)}
+
+.scenewrap{position:relative; width:100%; aspect-ratio:1023/572; border-radius:var(--r); overflow:hidden; border:var(--b); box-shadow:var(--sh); background:#000}
+.scenewrap .layer{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.scenewrap .ov{position:absolute; inset:0; pointer-events:none}
+.seg{display:flex; flex-wrap:wrap; gap:10px}
+.seg button{border:3px solid var(--line); border-radius:999px; background:#fff; padding:.1em .8em; min-height:52px; font-weight:900; font-size:var(--f); box-shadow:3px 3px 0 var(--line)}
+.seg button.on{background:var(--yellow)}
+.seg.lv button.on{background:var(--orange); color:#fff}
+.seg.off{opacity:.3; pointer-events:none}
+.dview{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr); gap:calc(var(--u)*2.4); align-items:center; margin-top:calc(var(--u)*1.6)}
+@media (max-width:900px){.dview{grid-template-columns:minmax(0,1fr)}}
+#scene .scenewrap{width:min(100%, calc((100svh - var(--top) - 7vh - var(--t) - var(--u)*15) * 1.788))}
+.dinfo{background:#fff; border:var(--b); border-radius:var(--r); box-shadow:var(--sh); padding:calc(var(--u)*1.8)}
+.dinfo h3{font-size:calc(var(--f)*1.3); margin-bottom:10px}
+.dinfo p{font-size:var(--f); margin-top:10px; line-height:1.35}
+.dinfo p .k{display:inline-block; background:var(--ink); color:var(--yellow); border-radius:8px; padding:0 .3em; margin-right:.3em; font-size:.85em}
+
+.rec{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:calc(var(--u)*3); align-items:center}
+@media (max-width:900px){.rec{grid-template-columns:minmax(0,1fr)}}
+.qg{display:grid; grid-template-columns:3.6em minmax(0,1fr); gap:12px; align-items:center; margin-bottom:calc(var(--u)*1.3)}
+.qg>b{font-size:var(--s); color:var(--yellow); line-height:1.15; text-align:center}
+.qg .opts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.qg .opts button{border:3px solid #fff; border-radius:14px; background:#fff; color:var(--ink); font-weight:900; font-size:var(--s); min-height:calc(var(--u)*7.4); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; line-height:1.1; padding:4px}
+.qg .opts button .ic{width:1.6em; height:1.6em}
+.qg .opts button.on{background:var(--yellow); outline:4px solid var(--yellow); outline-offset:3px}
+.say{background:#fff; color:var(--ink); border:var(--b); border-radius:var(--r); box-shadow:6px 6px 0 var(--yellow); padding:calc(var(--u)*2.2); font-size:calc(var(--f)*1.3); font-weight:900; line-height:1.6}
+.say u{text-decoration:none; background:var(--yellow); padding:0 .2em; border-radius:6px}
+.say u.e{background:none; color:#999; border-bottom:4px dashed #999; border-radius:0}
+.alert{margin-top:calc(var(--u)*1.6); border:var(--b); border-radius:16px; padding:.3em .7em; font-weight:900; font-size:var(--f); background:var(--soft); color:var(--ink); display:none}
+.alert.show{display:block} .alert.red{background:var(--red); color:#fff; border-color:#fff}
+
+.quiz{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); gap:calc(var(--u)*2.6); align-items:center}
+@media (max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}}
+#qimg .scenewrap{width:min(100%, calc((100svh - var(--top) - 7vh - var(--t) - var(--u)*4) * 1.788))}
+.qno{position:absolute; left:14px; top:14px; z-index:2; background:var(--yellow); border:3px solid var(--line); border-radius:999px; padding:0 .7em; font-weight:900; font-size:var(--f)}
+.qcard{position:relative}
+.opts1{display:grid; gap:calc(var(--u)*1.2)}
+.opts1 button{border:var(--b); border-radius:16px; background:#fff; padding:.2em .6em; min-height:max(52px, calc(var(--u)*5.4)); font-weight:900; font-size:calc(var(--f)*1.05); box-shadow:4px 4px 0 var(--line); text-align:left; display:flex; align-items:center; gap:12px}
+.opts1 button i{flex:none; width:1.6em; height:1.6em; border-radius:50%; border:3px solid var(--line); display:grid; place-items:center; font-style:normal; background:var(--yellow)}
+.opts1 button.ok{background:var(--green); color:#fff}
+.opts1 button.no{background:#ddd; color:#888; box-shadow:none}
+.fb{margin-top:calc(var(--u)*1.2); font-weight:900; font-size:var(--f); min-height:2.6em; line-height:1.3}
+.qnav{display:flex; align-items:center; gap:16px; margin-top:calc(var(--u)*1.2); flex-wrap:wrap}
+.stars{font-weight:900; font-size:var(--f)}
+.flip{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(var(--u)*1.4)}
+#s3 .title,#s10 .title{margin-bottom:calc(var(--u)*1.1)}
+@media (max-width:900px){.flip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.flip{grid-template-columns:minmax(0,1fr)}}
+.fc{background:#fff; border:var(--b); border-radius:var(--r); box-shadow:var(--sh); padding:calc(var(--u)*1.2); display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 12px; align-items:center}
+.fc .pic{width:calc(var(--u)*6.5); height:calc(var(--u)*6.5); min-width:60px; min-height:60px; display:grid; place-items:center; background:var(--soft); border:3px solid var(--line); border-radius:14px}
+.fc .pic .ic{width:70%; height:70%}
+.fc h4{margin:0; font-size:var(--f); line-height:1.25; font-weight:900}
+.fc .bt{grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.fc .bt button{border:3px solid var(--line); border-radius:12px; background:#fff; min-height:calc(var(--u)*5.2); font-weight:900; font-size:var(--s); display:flex; align-items:center; justify-content:center; gap:6px}
+.fc .bt button .ic{width:1.3em; height:1.3em}
+.fc .why{grid-column:1/-1; font-size:var(--f); font-weight:900; display:none; min-height:calc(var(--u)*5.2); align-items:center}
+.fc.done .bt{display:none} .fc.done .why{display:flex}
+.fc.good{background:#dff5e8; border-color:var(--green)} .fc.bad{background:#fde3e1; border-color:var(--red)}
+.ask{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:calc(var(--u)*3); align-items:center}
+@media (max-width:900px){.ask{grid-template-columns:minmax(0,1fr)}}
+.qbtns{display:grid; gap:calc(var(--u)*1)}
+.qbtns button{text-align:left; border:3px solid #fff; border-radius:16px; background:#fff; padding:.2em .6em; min-height:calc(var(--u)*6.2); font-weight:900; font-size:var(--f); display:flex; gap:12px; align-items:center}
+.qbtns button .ic{width:1.4em; height:1.4em}
+.qbtns button.on{background:var(--yellow); outline:4px solid var(--yellow); outline-offset:3px}
+.bubble{position:relative; background:var(--yellow); color:var(--ink); border:var(--b); border-radius:28px; padding:calc(var(--u)*2.6); font-size:calc(var(--f)*1.55); font-weight:900; line-height:1.45}
+.bubble::after{content:""; position:absolute; left:60px; bottom:-30px; width:40px; height:30px; background:var(--yellow); clip-path:polygon(0 0,100% 0,0 100%)}
+.bubble small{display:block; font-size:.55em; margin-bottom:8px}
+.bring{margin-top:calc(var(--u)*5); display:flex; gap:calc(var(--u)*3); justify-content:center}
+.bring div{display:flex; flex-direction:column; align-items:center; gap:6px; font-size:var(--f); font-weight:900}
+.bring .ic{width:calc(var(--u)*7); height:calc(var(--u)*7); min-width:56px; min-height:56px; color:var(--yellow)}
+
+.qr{display:inline-flex; align-items:center; gap:16px; background:#fff; color:var(--ink); border:var(--b); border-radius:var(--r); padding:12px 16px; margin-top:calc(var(--u)*2.4)}
+.qr .code{width:calc(var(--u)*10); height:calc(var(--u)*10); min-width:96px; min-height:96px}
+.qr .code svg{width:100%; height:100%}
+.qr b{font-size:var(--s)}
+.refs{font-size:max(17px, calc(var(--u)*1.5)); font-weight:500; line-height:1.5; padding-left:1.4em}
+.refs li{margin-bottom:.4em}
+.notes{position:fixed; left:var(--pad); right:var(--pad); bottom:14px; z-index:60; max-width:1000px; margin:0 auto; background:var(--ink); color:#fff; border:3px solid var(--yellow); border-radius:16px; padding:12px 18px; font-size:max(17px, calc(var(--u)*1.55)); font-weight:500; line-height:1.55; display:none}
+.notes.show{display:block} .notes b{color:var(--yellow)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#s1"><span class="logo" data-ico="eye"></span><span class="bt">藥袋看袂清？</span></a>
+  <span class="spacer"></span>
+  <span class="counter" id="counter">1 / 14</span>
+  <button class="tbtn" id="prev" aria-label="上一頁">◀︎<span class="t"> 上一頁</span></button>
+  <button class="tbtn yl" id="next" aria-label="下一頁"><span class="t">下一頁 </span>▶︎</button>
+  <button class="tbtn" id="ntog" aria-label="講師提示"><span class="t">講師提示</span></button>
+</header>
+<nav class="dots" id="dots" aria-label="投影片導覽"></nav>
+<div class="notes" id="notes" role="note"></div>
+
+<!-- 1 封面 -->
+<section class="slide light" id="s1" data-note="拿出自己的藥袋舉高，問：「坐後面的，看得到上面的字嗎？」說明今天不是考試，是一起來認捌眼睛的變化。">
+  <div class="wrap row2">
+    <div>
+      <h1 class="hero">藥袋<br>看袂清？</h1>
+      <p style="font-size:calc(var(--t)*.8); font-weight:900; margin-top:calc(var(--u)*1.5)"><span class="mark">來認捌視力的變化</span></p>
+      <div style="margin-top:calc(var(--u)*3)"><a class="pill" href="#s2">開始上課 ▶︎</a></div>
+      <div class="qr"><div class="code qrbox"></div><b>手機掃描<br>回家再看</b></div>
+    </div>
+    <div><img src="img/cover.png" alt="阿嬤戴老花眼鏡看藥袋，阿公戴帽子與墨鏡" style="width:100%"></div>
+  </div>
+</section>
+
+<!-- 2 今天三件事 -->
+<section class="slide dark" id="s2" data-note="指著三個圖念：看一看、記一記、問一問。今天每個人都要動眼、動手、動嘴：調畫面、點圖卡、說出一個想問醫師的問題。">
+  <div class="wrap">
+    <h2 class="title">今天做<span class="mark">三件事</span></h2>
+    <div class="tiles">
+      <div class="tile"><div class="big" data-ico="eye"></div><h3>看一看</h3><p>藥袋・報紙・樓梯</p></div>
+      <div class="tile"><div class="big" data-ico="pen"></div><h3>記一記</h3><p>眼睛哪裡不一樣</p></div>
+      <div class="tile"><div class="big" data-ico="talk"></div><h3>問一問</h3><p>看診時問醫師</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 閱讀實驗台 -->
+<section class="slide light" id="s3" data-note="一次只改一個：先把光線調暗，問「看得到嗎？」；再調亮、改對比、放大字，每改一次問「有比較好嗎？哪一個最有感？」。切到樓梯問：「哪裡是邊緣？會不會踩空？」最後切白內障：光再亮、字再大，還是霧——這時候就是該檢查了。也可搭配真的藥袋、報紙或家裡樓梯照片一起比。">
+  <div class="wrap">
+    <h2 class="title">換個字、對比、光線，<span class="mark">差很多</span></h2>
+    <div class="lab">
+      <div class="stage" id="stage"><div class="scn" id="scn"></div><div class="layer2" id="haze"></div><div class="layer2" id="dim"></div></div>
+      <div>
+        <div class="items" id="labItem"></div>
+        <div class="ctl" id="labCtl"></div>
+        <div class="face" id="face"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 三把鑰匙 -->
+<section class="slide dark" id="s4" data-note="請長輩先說剛剛的感受，再整理成三把鑰匙。問：「你家哪裡最暗？」「藥袋看不清楚，你都怎麼辦？」肯定大家本來就會的方法，再補充：可以請藥師寫大字、說一次用法；樓梯邊緣貼黃色防滑條；年紀越大需要的光越多。">
+  <div class="wrap">
+    <h2 class="title">看清楚的<span class="mark">三把鑰匙</span></h2>
+    <div class="tiles">
+      <div class="tile"><div class="big"><span style="display:flex; align-items:baseline"><span style="font-size:.28em">字</span><span style="font-size:.55em">字</span></span></div><h3>字要大</h3><p>請藥師寫大字</p></div>
+      <div class="tile"><div class="big" style="background:#fff"><span style="display:flex; font-size:.5em"><span style="color:#cfc9bc">字</span><span>字</span></span></div><h3>對比要強</h3><p>白底黑字・樓梯貼黃條</p></div>
+      <div class="tile"><div class="big" data-ico="lamp"></div><h3>光要夠</h3><p>檯燈・小夜燈</p></div>
+    </div>
+    <p style="text-align:center; margin-top:calc(var(--u)*3.4); font-size:calc(var(--f)*1.15); font-weight:900">都做到了，還是看不清？ ▶︎ <span class="mark">可能是眼睛在提醒</span></p>
+  </div>
+</section>
+
+<!-- 5 正常 vs 警訊 -->
+<section class="slide light" id="s5" data-note="左邊逐一念，請有經驗的舉手：「這個我有！」讓大家知道很正常，調整就好。右邊紅色四個念完，強調：換眼鏡也沒用、直線變彎、常撞到旁邊、突然閃光黑影，都不是老了就這樣，要看眼科；突然閃光黑影要當天就醫。">
+  <div class="wrap">
+    <h2 class="title"><span class="mark">正常老化</span>，還是<span style="color:var(--red)">警訊</span>？</h2>
+    <div class="vs">
+      <div class="col"><h3><span data-ico="ok"></span>調整就好</h3>
+        <ul><li><span data-ico="glasses"></span>看近要拿遠</li><li><span data-ico="lamp"></span>要更亮的燈</li><li><span data-ico="sun"></span>怕刺眼</li><li><span data-ico="drop"></span>眼睛乾澀</li></ul></div>
+      <div class="col red"><h3><span data-ico="alert"></span>要看眼科</h3>
+        <ul><li><span data-ico="fog"></span>像隔毛玻璃</li><li><span data-ico="wave"></span>直線變彎</li><li><span data-ico="side"></span>旁邊看不到</li><li><span data-ico="flash"></span>突然閃光黑影</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 四大眼疾（沿用原版設計） -->
+<section class="slide light" id="s6" data-note="每種先按「輕度」，問：「這樣你會發現嗎？」再按到重度。重點：輕度自己幾乎沒感覺，所以要定期檢查，不要等到看不見。白內障可以開刀；青光眼、黃斑部越早治療越能保住視力。">
+  <div class="wrap">
+    <h2 class="title" style="margin-bottom:calc(var(--u)*1.4)">四種眼疾，<span class="mark">看出去的樣子</span></h2>
+    <div class="seg" id="dseg"></div>
+    <div class="seg lv" id="lvseg" style="margin-top:10px"></div>
+    <div class="dview"><div id="scene"></div><div class="dinfo" id="dinfo"></div></div>
+  </div>
+</section>
+
+<!-- 7 檢查時機 -->
+<section class="slide light" id="s7" data-note="請長輩找到自己是哪一張：「我是糖尿病的，要每年。」最後指著紅條：這三種情形不要等，當天就去眼科或急診。看東西變兩個又臉歪嘴斜，打 119。實際頻率依眼科醫師建議。">
+  <div class="wrap">
+    <h2 class="title">什麼時候<span class="mark">去檢查</span>？</h2>
+    <div class="when">
+      <div class="tile"><div class="big" data-ico="person"></div><h3>65 歲以上</h3><b>1～2 年</b><p>檢查一次</p></div>
+      <div class="tile"><div class="big" data-ico="drop"></div><h3>有糖尿病</h3><b>每年</b><p>散瞳看眼底</p></div>
+      <div class="tile red"><div class="big" data-ico="alert"></div><h3>眼睛不對勁</h3><b style="color:var(--red)">不要等</b><p>帶紀錄去看</p></div>
+    </div>
+    <div class="alarm"><span data-ico="hospital"></span><span>突然看不見・閃光黑影變多・眼睛劇痛 ▶︎ 當天就醫</span></div>
+  </div>
+</section>
+
+<!-- 8 紀錄卡 -->
+<section class="slide dark" id="s8" data-note="先按「老師示範」，把右邊那句話大聲念出來。醫師最想知道：在什麼情境、哪一眼、怎麼了、多久。再請一位長輩用自己最近的經驗點選，全班一起念。「哪一眼」不確定，回家遮一眼比一比。">
+  <div class="wrap">
+    <h2 class="title">老師示範：<span class="mark">把變化記下來</span></h2>
+    <div class="rec">
+      <div id="recForm"></div>
+      <div>
+        <div class="say" id="recSay"></div>
+        <div class="alert" id="recAlert"></div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:calc(var(--u)*2)"><button class="pill" id="recDemo">老師示範</button><button class="pill ghost" id="recClear">重來</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 看圖認眼疾 -->
+<section class="slide light" id="s9" data-note="每張圖讓大家看 5 秒，問「像哪一種？」請大家用手指比 1、2、3、4，再由老師按答案。答錯沒關係，重點是說出看到什麼：霧霧的、旁邊暗、中間黑、一點一點。">
+  <div class="wrap">
+    <h2 class="title">圖卡題：<span class="mark">這是哪一種</span>？</h2>
+    <div class="quiz">
+      <div class="qcard"><span class="qno" id="qno">1</span><div id="qimg"></div></div>
+      <div>
+        <div class="opts1" id="qopts"></div>
+        <div class="fb" id="qfb"></div>
+        <div class="qnav"><button class="pill" id="qnext">下一題 ▶︎</button><span class="stars" id="qstars"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 情境圖卡 -->
+<section class="slide light" id="s10" data-note="一張一張念，問全班：「這樣，調整就好，還是要看眼科？」舉手表決後再按，卡片會翻出答案。最後提醒：調整了還是不好，也要檢查。">
+  <div class="wrap">
+    <h2 class="title"><span class="mark">調整就好</span>，還是<span style="color:var(--red)">要看眼科</span>？</h2>
+    <div class="flip" id="flip"></div>
+    <div class="qnav"><span class="stars" id="fstars"></span><button class="tbtn" id="freset">再玩一次</button></div>
+  </div>
+</section>
+
+<!-- 11 提問練習 -->
+<section class="slide dark" id="s11" data-note="請每位長輩選一個最想問的問題，大聲說給隔壁聽；老師點選後全班一起念。如果剛剛做了紀錄卡，對話框會先接上那句話。提醒看診帶三樣：眼鏡、藥袋、寫好的問題，也可以請家人陪。">
+  <div class="wrap">
+    <h2 class="title">換你說：<span class="mark">我想問醫師</span></h2>
+    <div class="ask">
+      <div class="qbtns" id="qbtns"></div>
+      <div>
+        <div class="bubble" id="bubble"></div>
+        <div class="bring"><div><span data-ico="glasses"></span>眼鏡</div><div><span data-ico="bag"></span>藥袋</div><div><span data-ico="pen"></span>問題</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 資源 -->
+<section class="slide light" id="s12" data-note="上課前把這頁換成當地衛生所、眼科、藥局的名稱與電話。衛生所：65 歲以上可做長者功能評估（ICOPE），含視力篩檢。眼科：門診、眼壓、眼底檢查有健保；白內障手術與基本款人工水晶體健保給付。藥局：藥袋看不清可請藥師說明、寫大字。1966：視力影響生活時，詢問長照服務與居家環境改善。矯正後仍看不清，可洽低視能中心與各縣市輔具資源中心。">
+  <div class="wrap">
+    <h2 class="title">需要幫忙，<span class="mark">找這裡</span></h2>
+    <div class="tiles" style="--n:4">
+      <div class="tile"><div class="big" data-ico="home"></div><h3>衛生所</h3><p>視力篩檢</p></div>
+      <div class="tile"><div class="big" data-ico="hospital"></div><h3>眼科</h3><p>健保可以看</p></div>
+      <div class="tile"><div class="big" data-ico="pill"></div><h3>藥局</h3><p>請藥師說明</p></div>
+      <div class="tile"><div class="big" data-ico="phone"></div><h3>1966</h3><p>長照專線</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 帶回家 -->
+<section class="slide light" id="s13" data-note="全班一起念三句話。發下紀錄卡作業單，請長輩這週觀察看看，下次上課分享。提醒：本課程為健康教育，不能取代眼科檢查；突然看不清楚、閃光黑影、眼睛劇痛請立刻就醫。">
+  <div class="wrap">
+    <h2 class="title">帶回家<span class="mark">三句話</span></h2>
+    <div class="tiles">
+      <div class="tile"><div class="big" data-ico="lamp"></div><h3>字大・對比強・光夠</h3></div>
+      <div class="tile"><div class="big" data-ico="pen"></div><h3>記下哪一眼・多久</h3></div>
+      <div class="tile"><div class="big" data-ico="talk"></div><h3>看診問一個問題</h3></div>
+    </div>
+    <div style="text-align:center"><div class="qr"><div class="code qrbox"></div><b>手機掃描<br>傳給家人</b></div></div>
+  </div>
+</section>
+
+<!-- 14 參考資料 -->
+<section class="slide light" id="s14" data-note="參考資料頁，不需念出。">
+  <div class="wrap">
+    <h2 class="title" style="font-size:calc(var(--t)*.7)">參考資料</h2>
+    <ol class="refs">
+      <li>World Health Organization. <i>World report on vision</i>. 2019.</li>
+      <li>American Academy of Ophthalmology. Comprehensive Adult Medical Eye Evaluation PPP. <i>Ophthalmology</i> 2021;128(1):P1–P29.</li>
+      <li>衛生福利部中央健康保險署：糖尿病醫療給付改善方案（每年眼底檢查）。</li>
+      <li>衛生福利部國民健康署：長者功能評估（ICOPE）與視力保健衛教資料。</li>
+      <li>原版簡報「眼睛顧好不吃虧」之眼疾視野模擬、街景與插圖。</li>
+    </ol>
+    <p class="refs" style="padding:0; margin-top:1em">街景與插圖以 AI 工具產生後編修；眼疾效果、藥袋、報紙、樓梯皆為教學示意，人名為虛構。本簡報不能取代眼科醫師的檢查與診斷。</p>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="mwarp1"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
+  <filter id="mwarp2"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter>
+  <filter id="mwarp3"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="34"/></filter>
+</svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+'use strict';
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const DECK_URL = 'https://mattsue1003.github.io/eye-medbag-for-seniors/';
+
+const ICONS = {
+  eye: '<path d="M4 24c6-9 12-13 20-13s14 4 20 13c-6 9-12 13-20 13S10 33 4 24z"/><circle cx="24" cy="24" r="6"/>',
+  pen: '<path d="M10 38l4-12L32 8l8 8-18 18z"/><path d="M28 12l8 8M10 38l10-2"/>',
+  talk: '<path d="M8 10h32v20H22l-9 8v-8H8z"/><path d="M16 20h16"/>',
+  pill: '<rect x="6" y="18" width="36" height="14" rx="7" transform="rotate(-35 24 25)"/><path d="M19 16l10 17"/>',
+  ok: '<circle cx="24" cy="24" r="17"/><path d="M15 25l6 6 12-13"/>',
+  alert: '<path d="M24 6 44 40H4z"/><path d="M24 19v10"/><circle cx="24" cy="34" r="1.8" fill="currentColor"/>',
+  lamp: '<path d="M14 24 20 6h8l6 18z"/><path d="M24 24v12M16 42h16M24 36v6"/>',
+  home: '<path d="M7 24 24 9l17 15"/><path d="M12 21v18h24V21"/><path d="M20 39V29h8v10"/>',
+  hospital: '<rect x="8" y="12" width="32" height="30"/><path d="M18 12V6h12v6M24 20v12M18 26h12M8 42h32"/>',
+  phone: '<path d="M14 6h10l4 10-5 3a20 20 0 0 0 8 8l3-5 10 4v10a4 4 0 0 1-4 4C22 40 8 26 8 10a4 4 0 0 1 4-4z"/>',
+  bag: '<path d="M10 16h28l-2 26H12z"/><path d="M18 16v-4a6 6 0 0 1 12 0v4"/><path d="M19 29h10M24 24v10"/>',
+  news: '<rect x="6" y="9" width="36" height="30" rx="3"/><path d="M12 16h24M12 23h11M12 29h11M12 35h11M28 23h8v12h-8z"/>',
+  stairs: '<path d="M6 42h8V32h8V22h8V12h12"/><path d="M6 42V34"/>',
+  sun: '<circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/>',
+  wave: '<path d="M6 16c6-6 12 6 18 0s12 6 18 0M6 32c6-6 12 6 18 0s12 6 18 0"/>',
+  flash: '<path d="M27 5 11 27h11l-2 16 16-22H25z"/>',
+  drop: '<path d="M24 6c8 10 12 17 12 23a12 12 0 0 1-24 0c0-6 4-13 12-23z"/>',
+  glasses: '<circle cx="15" cy="27" r="8"/><circle cx="33" cy="27" r="8"/><path d="M23 27h2M7 26l-3-9M41 26l3-9"/>',
+  fog: '<path d="M8 16h32M4 24h40M8 32h32M14 40h20M14 8h20"/>',
+  side: '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/><path d="M7 24h4M37 24h4"/>',
+  dot: '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="8" fill="currentColor"/>',
+  person: '<circle cx="24" cy="12" r="6"/><path d="M12 42V30a12 12 0 0 1 24 0v12"/><path d="M36 30l4 12"/>',
+  tv: '<rect x="6" y="12" width="36" height="24" rx="3"/><path d="M18 42h12M18 6l6 6 6-6"/>',
+  face2: '<circle cx="24" cy="24" r="17"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/><circle cx="30" cy="20" r="1.8" fill="currentColor"/><path d="M16 30h16"/>',
+  happy: '<circle cx="24" cy="24" r="17"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/><circle cx="30" cy="20" r="1.8" fill="currentColor"/><path d="M16 28c4 5 12 5 16 0"/>',
+  sad: '<circle cx="24" cy="24" r="17"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/><circle cx="30" cy="20" r="1.8" fill="currentColor"/><path d="M16 33c4-5 12-5 16 0"/>',
+  clock: '<circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/>',
+  cal: '<rect x="6" y="10" width="36" height="30" rx="4"/><path d="M6 19h36M15 6v8M33 6v8"/>',
+  door: '<rect x="12" y="6" width="24" height="36"/><circle cx="30" cy="25" r="1.8" fill="currentColor"/><path d="M4 42h40"/>',
+  question: '<circle cx="24" cy="24" r="17"/><path d="M19 19a5 5 0 1 1 7 5c-2 1-2 2-2 4"/><circle cx="24" cy="34" r="1.8" fill="currentColor"/>'
+};
+const icon = id => `<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id] || ''}</svg>`;
+document.querySelectorAll('[data-ico]').forEach(e => e.insertAdjacentHTML('afterbegin', icon(e.dataset.ico)));
+
+/* 導覽 */
+const slides = [...document.querySelectorAll('.slide')];
+const dots = $('#dots'); slides.forEach((s, i) => { const a = el('a'); a.href = '#' + s.id; a.setAttribute('aria-label', `第 ${i + 1} 頁`); dots.appendChild(a); });
+let cur = 0, notesOn = false;
+const bar = document.querySelector('.topbar');
+const showNote = () => { const n = $('#notes'); n.classList.toggle('show', notesOn); n.innerHTML = `<b>講師提示（第 ${cur + 1} 頁）</b>　` + (slides[cur].dataset.note || ''); $('#ntog').classList.toggle('on', notesOn); };
+const setCur = i => { cur = i; $('#counter').textContent = `${i + 1} / ${slides.length}`; dots.querySelectorAll('a').forEach((a, j) => a.classList.toggle('on', j === i)); const dark = slides[i].classList.contains('dark'); bar.style.background = dark ? 'rgba(17,17,17,.94)' : 'rgba(255,253,246,.95)'; bar.style.color = dark ? '#fff' : '#111'; bar.style.borderBottomColor = dark ? '#F6ED00' : '#111'; showNote(); };
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setCur(slides.indexOf(e.target)); }); }, { threshold: .55 });
+slides.forEach(s => io.observe(s));
+const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('#prev').onclick = () => go(cur - 1); $('#next').onclick = () => go(cur + 1);
+$('#ntog').onclick = () => { notesOn = !notesOn; showNote(); };
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'n' || e.key === 'N') { notesOn = !notesOn; showNote(); }
+  else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (err) {} }
+});
+
+/* QR */
+try { const q = qrcode(0, 'M'); q.addData(DECK_URL); q.make(); document.querySelectorAll('.qrbox').forEach(b => b.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true })); } catch (err) { document.querySelectorAll('.qr').forEach(b => b.style.display = 'none'); }
+
+/* 閱讀實驗台 */
+const lab = { item: 'bag', size: 1, con: 1, light: 1, eye: 0 };
+[['bag', '藥袋'], ['news', '報紙'], ['stairs', '樓梯']].forEach(([k, n]) => { const b = el('button', '', icon(k) + n); b.dataset.k = k; b.onclick = () => { lab.item = k; renderLab(); }; $('#labItem').appendChild(b); });
+const ROWS = () => {
+  const st = lab.item === 'stairs';
+  return [
+    { k: 'size', t: st ? '邊緣' : '字', o: st
+        ? ['#8a7d6c', '#bdb6a9', '#F6ED00'].map(c => `<span style="display:block;width:2.2em;height:.6em;background:#8a7d6c;border-bottom:.25em solid ${c}"></span>`)
+        : [.75, 1.1, 1.6].map(f => `<span style="font-size:${f}em">字</span>`) },
+    { k: 'con', t: '對比', o: st
+        ? ['#a1957f', '#7f7466', '#3a3028'].map(c => `<span style="display:block;width:2.2em;height:1.1em;background:linear-gradient(#b5a993 50%, ${c} 50%)"></span>`)
+        : ['#cfc9bc', '#857f75', '#111'].map(c => `<span style="font-size:1.4em;color:${c}">字</span>`) },
+    { k: 'light', t: '光線', o: [.2, .55, 1].map(a => `<span style="opacity:${a}">${icon('lamp')}</span>`) },
+    { k: 'eye', t: '眼睛', o: ['正常', '老花', '白內障'].map(x => `<span style="font-size:.78em">${x}</span>`) }
+  ];
+};
+const BAG = s => `<div class="bag" style="${s}"><div class="hd"><b>藥袋</b><span>○○藥局</span></div><div>王阿嬤</div><div class="big">降血壓藥</div><div class="big">早餐飯後 1 顆</div><div>起身慢慢來，避免頭暈</div><p class="fine">漏吃時想起來就補；接近下一次就不要補，不要一次吃兩顆。</p></div>`;
+const NEWS = s => `<div class="news" style="${s}"><div class="mast">社區週報</div><h4>據點開護眼課</h4><p>護理師提醒：看東西霧霧的、直線變彎，不是老了就這樣，要去檢查。</p><p>樓梯邊緣貼黃色防滑條，上下樓更安心。</p></div>`;
+function STAIRS(edge, con) {
+  const tread = ['#9a8f80', '#a99d8b', '#ddd6c8'][con], riser = ['#968b7c', '#7f7466', '#4a4038'][con], strip = [null, '#bdb6a9', '#F6ED00'][edge];
+  let g = '';
+  for (let i = 0; i < 6; i++) {
+    const y = 40 + i * 52, w = 220 + i * 40, x = 300 - w / 2, h = 34;
+    g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${tread}"/><rect x="${x}" y="${y + h}" width="${w}" height="18" fill="${riser}"/>`;
+    if (strip) g += `<rect x="${x}" y="${y + h - 8}" width="${w}" height="8" fill="${strip}"/>`;
+  }
+  return `<svg class="stairs" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="往下走的樓梯"><rect width="600" height="450" fill="#8a7d6c"/><rect width="80" height="450" fill="#776b5c"/><rect x="520" width="80" height="450" fill="#776b5c"/>${g}<path d="M90 30 L170 380M510 30 L430 380" stroke="#5a4c3c" stroke-width="10"/></svg>`;
+}
+function renderLab() {
+  document.querySelectorAll('#labItem button').forEach(b => b.classList.toggle('on', b.dataset.k === lab.item));
+  const ctl = $('#labCtl'); ctl.innerHTML = '';
+  ROWS().forEach(r => { const row = el('div', 'crow', `<b>${r.t}</b>`); r.o.forEach((h, i) => { const b = el('button', lab[r.k] === i ? 'on' : '', h); b.setAttribute('aria-label', `${r.t} 第 ${i + 1} 級`); b.onclick = () => { lab[r.k] = i; renderLab(); }; row.appendChild(b); }); ctl.appendChild(row); });
+  const W = $('#stage').clientWidth || 600;
+  const fs = W * [.03, .042, .06][lab.size];
+  const fg = ['#c2bbad', '#7a756c', '#111'][lab.con], bg = ['#efe9dc', '#f7f3ea', '#fff'][lab.con];
+  const scn = $('#scn');
+  if (lab.item === 'bag') scn.innerHTML = BAG(`font-size:${fs}px;color:${fg};background:${bg}`);
+  else if (lab.item === 'news') scn.innerHTML = NEWS(`font-size:${fs * .9}px;color:${fg};background:${bg}`);
+  else scn.innerHTML = STAIRS(lab.size, lab.con);
+  let blur = 0;
+  if (lab.eye === 1 && lab.item !== 'stairs') blur = [2.4, 1.4, .5][lab.size];
+  if (lab.eye === 2) blur = 3;
+  scn.style.filter = `blur(${blur}px) brightness(${[.4, .72, 1.04][lab.light]})` + (lab.eye === 2 ? ' sepia(.45) contrast(.72)' : '');
+  $('#haze').style.background = lab.eye === 2 ? 'rgba(255,246,220,.32)' : 'transparent';
+  $('#dim').style.background = lab.light === 0 ? 'radial-gradient(circle at 70% 20%, rgba(0,0,0,0) 0, rgba(0,0,0,.45) 75%)' : 'transparent';
+  let sc = lab.size + lab.con + lab.light; if (lab.eye === 1 && lab.item !== 'stairs') sc -= [2, 1, 0][lab.size]; if (lab.eye === 2) sc -= 3;
+  const [ic, txt, col] = lab.eye === 2 && sc < 5 ? ['sad', '霧霧的，該檢查了', 'var(--red)'] : sc >= 5 ? ['happy', '很好讀', 'var(--green)'] : sc >= 3 ? ['face2', '還可以', 'var(--orange)'] : ['sad', '很吃力', 'var(--red)'];
+  $('#face').innerHTML = `<span style="color:${col}">${icon(ic)}</span><span>${txt}</span>`;
+}
+renderLab();
+let lastW = 0; const labRO = new ResizeObserver(() => { const w = $('#stage').clientWidth; if (w !== lastW) { lastW = w; renderLab(); } }); labRO.observe($('#stage'));
+
+/* 看出去的樣子（沿用原版效果） */
+const DISEASES = [
+  { k: 'normal', name: '正常', lv: ['', '', ''], sign: '清楚、顏色鮮明', act: '1～2 年檢查一次' },
+  { k: 'cataract', name: '白內障', lv: ['有點霧', '像毛玻璃', '一片白霧'], sign: '霧霧、偏黃、怕光', act: '影響生活就開刀，健保有給付' },
+  { k: 'glaucoma', name: '青光眼', lv: ['旁邊有點暗', '視野變小', '像從管子看'], sign: '旁邊慢慢變暗', act: '每年量眼壓，按時點藥' },
+  { k: 'macular', name: '黃斑部病變', lv: ['中間有點彎', '中間一塊暗', '正中間看不見'], sign: '中間變黑、直線變彎', act: '方格表自我檢查，盡快看眼科' },
+  { k: 'diabetic', name: '糖尿病視網膜病變', short: '糖尿病眼病變', lv: ['零星小黑點', '黑點變多', '大片黑影'], sign: '一點一點黑影', act: '控制血糖，每年散瞳看眼底' }
+];
+const LV_NAME = ['', '輕度', '中度', '重度'];
+const STREET = 'img/street.jpg';
+const SPOTS = [[18, 30, 2.2], [62, 26, 2.6], [40, 64, 1.8], [78, 68, 2.4], [28, 80, 2], [55, 16, 1.6], [88, 42, 2], [10, 56, 1.8], [70, 48, 1.5], [34, 40, 2.2], [84, 20, 1.6], [48, 82, 2], [22, 14, 1.4], [92, 78, 2.2], [60, 72, 1.6], [14, 70, 2.4], [74, 34, 1.4], [44, 28, 1.8]].map(([x, y, r]) => ({ x, y, r }));
+let dCur = 'normal', dLv = 2;
+function diseaseView(k, lv) {
+  const wrap = el('div', 'scenewrap');
+  const base = el('img', 'layer'); base.src = STREET; base.alt = '街景：中間是揮手的小孫女，左邊有機車和水果攤，右邊有人騎腳踏車'; wrap.appendChild(base);
+  const ov = el('div', 'ov');
+  if (k === 'cataract') { const [b, sp, ct, br, hz] = [[1.2, .25, .9, 1.05, .15], [2.8, .5, .72, 1.1, .3], [5.5, .75, .5, 1.18, .48]][lv - 1]; base.style.filter = `blur(${b}px) sepia(${sp}) contrast(${ct}) brightness(${br})`; ov.style.background = `rgba(255,248,226,${hz})`; }
+  if (k === 'glaucoma') { const g = [['34%', 'rgba(0,0,0,.45) 58%', 'rgba(0,0,0,.82) 82%'], ['19%', 'rgba(0,0,0,.82) 37%', '#000 50%'], ['8%', 'rgba(0,0,0,.88) 17%', '#000 25%']][lv - 1]; ov.style.background = `radial-gradient(circle at 50% 55%, rgba(0,0,0,0) ${g[0]}, ${g[1]}, ${g[2]})`; if (lv === 3) base.style.filter = 'brightness(.9)'; }
+  if (k === 'macular') {
+    const warp = el('img', 'layer'); warp.src = STREET; warp.alt = ''; const R = [['16%', '26%'], ['24%', '38%'], ['32%', '50%']][lv - 1];
+    warp.style.filter = `url(#mwarp${lv}) blur(${[0.6, 1.2, 2][lv - 1]}px)`; warp.style.clipPath = `ellipse(${R[0]} ${R[1]} at 50% 55%)`; wrap.appendChild(warp);
+    const [w, h, col, bl] = [[18, 32, '#3a3a3a', 10], [27, 48, '#161616', 15], [42, 74, '#0b0b0b', 19]][lv - 1];
+    const spot = el('div'); spot.style.cssText = `position:absolute; left:${50 - w / 2}%; top:${57 - h / 2}%; width:${w}%; height:${h}%; border-radius:50%; background:${col}; filter:blur(${bl}px); pointer-events:none`; ov.appendChild(spot);
+  }
+  if (k === 'diabetic') {
+    const use = SPOTS.slice(0, [5, 10, 18][lv - 1]); const mul = [1, 1.45, 2.1][lv - 1];
+    base.style.filter = `blur(${[0.5, 1.2, 2.4][lv - 1]}px) contrast(.92) brightness(${[1, .95, .85][lv - 1]})`;
+    const g = use.map(p => `radial-gradient(circle at ${p.x}% ${p.y}%, rgba(58,8,8,.94) 0, rgba(58,8,8,.94) ${(p.r * mul).toFixed(1)}%, rgba(58,8,8,0) ${(p.r * mul + 2.4).toFixed(1)}%)`);
+    if (lv >= 2) g.push('radial-gradient(ellipse 22% 18% at 64% 38%, rgba(40,0,0,.5) 0, rgba(40,0,0,0) 70%)');
+    if (lv === 3) g.push('radial-gradient(ellipse 30% 26% at 30% 62%, rgba(25,0,0,.75) 0, rgba(25,0,0,0) 72%)');
+    ov.style.background = g.join(',');
+  }
+  wrap.appendChild(ov); return wrap;
+}
+function showDisease(k, lv) {
+  if (k) dCur = k; if (lv) dLv = lv;
+  const d = DISEASES.find(x => x.k === dCur); const box = $('#scene'); box.innerHTML = '';
+  box.appendChild(diseaseView(dCur, dLv));
+  const isN = dCur === 'normal';
+  $('#dinfo').innerHTML = `<h3>${d.name}${isN ? '' : `<br><span style="color:var(--orange)">${LV_NAME[dLv]}：${d.lv[dLv - 1]}</span>`}</h3><p><span class="k">看起來</span>${d.sign}</p><p><span class="k">怎麼辦</span>${d.act}</p>`;
+  document.querySelectorAll('#dseg button').forEach(b => b.classList.toggle('on', b.dataset.k === dCur));
+  document.querySelectorAll('#lvseg button').forEach(b => b.classList.toggle('on', +b.dataset.lv === dLv));
+  $('#lvseg').classList.toggle('off', isN);
+}
+DISEASES.forEach(d => { const b = el('button', '', d.short || d.name); b.dataset.k = d.k; b.onclick = () => showDisease(d.k); $('#dseg').appendChild(b); });
+[1, 2, 3].forEach(l => { const b = el('button', '', LV_NAME[l]); b.dataset.lv = l; b.onclick = () => showDisease(null, l); $('#lvseg').appendChild(b); });
+showDisease('normal');
+
+/* 紀錄卡 */
+const REC = [
+  { k: 'what', t: '在做<br>什麼', o: [['看藥袋', 'bag'], ['看報紙', 'news'], ['走樓梯', 'stairs'], ['看電視', 'tv']] },
+  { k: 'eye', t: '哪一眼', o: [['右眼', 'eye'], ['左眼', 'eye'], ['兩眼', 'glasses'], ['不知道', 'question']] },
+  { k: 'how', t: '怎麼了', o: [['霧霧的', 'fog'], ['線彎彎', 'wave'], ['有黑影', 'dot'], ['閃光', 'flash']] },
+  { k: 'long', t: '多久', o: [['幾分鐘', 'clock'], ['好幾天', 'cal'], ['一直都在', 'eye'], ['越來越差', 'alert']] }
+];
+const rec = {};
+REC.forEach(g => { const d = el('div', 'qg', `<b>${g.t}</b>`); const o = el('div', 'opts'); g.o.forEach(([n, ic]) => { const b = el('button', '', icon(ic) + n); b.dataset.v = n; b.onclick = () => { rec[g.k] = rec[g.k] === n ? undefined : n; renderRec(); }; o.appendChild(b); }); d.appendChild(o); d.dataset.k = g.k; $('#recForm').appendChild(d); });
+const U = (v, ph) => v ? `<u>${v}</u>` : `<u class="e">${ph}</u>`;
+let recText = '';
+function renderRec() {
+  document.querySelectorAll('#recForm .qg').forEach(d => d.querySelectorAll('button').forEach(b => b.classList.toggle('on', rec[d.dataset.k] === b.dataset.v)));
+  const eyeT = rec.eye === '不知道' ? '不知道哪一眼' : rec.eye;
+  $('#recSay').innerHTML = `我在${U(rec.what, '　　　')}時，<br>${U(eyeT, '　　')}${U(rec.how, '　　　')}，<br>已經${U(rec.long, '　　　')}。`;
+  recText = REC.every(g => rec[g.k]) ? `我在${rec.what}時，${eyeT}${rec.how}，已經${rec.long}。` : '';
+  const a = $('#recAlert'); a.className = 'alert';
+  if (rec.how === '閃光') { a.className = 'alert show red'; a.textContent = '突然閃光、黑影變多 ▶︎ 當天就醫'; }
+  else if (rec.how === '線彎彎' || rec.how === '有黑影') { a.className = 'alert show red'; a.textContent = '線彎彎、有黑影 ▶︎ 盡快看眼科'; }
+  else if (rec.eye === '不知道') { a.className = 'alert show'; a.textContent = '回家遮一眼，比一比'; }
+  else if (recText) { a.className = 'alert show'; a.textContent = '寫下來，看診時念給醫師聽'; }
+  renderBubble();
+}
+$('#recDemo').onclick = () => { Object.assign(rec, { what: '看藥袋', eye: '右眼', how: '霧霧的', long: '一直都在' }); renderRec(); };
+$('#recClear').onclick = () => { REC.forEach(g => rec[g.k] = undefined); renderRec(); };
+
+/* 看圖認眼疾 */
+const QS = [['cataract', 2], ['glaucoma', 3], ['macular', 2], ['diabetic', 2], ['glaucoma', 2], ['macular', 3]];
+const OPTK = ['cataract', 'glaucoma', 'macular', 'diabetic'];
+let qi = 0, qStars = 0, qDone = false;
+function renderQ() {
+  const [k, lv] = QS[qi]; qDone = false;
+  $('#qno').textContent = `第 ${qi + 1} 題`;
+  const box = $('#qimg'); box.innerHTML = ''; box.appendChild(diseaseView(k, lv));
+  const o = $('#qopts'); o.innerHTML = '';
+  OPTK.forEach((ok, n) => { const d = DISEASES.find(x => x.k === ok); const b = el('button', '', `<i>${n + 1}</i>${d.short || d.name}`); b.onclick = () => {
+    if (qDone) return;
+    if (ok === k) { qDone = true; b.classList.add('ok'); qStars++; $('#qfb').innerHTML = `答對了！<span class="mark">${d.sign}</span>`; }
+    else { b.classList.add('no'); $('#qfb').textContent = `${d.short || d.name}是「${d.sign}」，再看看。`; }
+    $('#qstars').textContent = '★'.repeat(qStars) + ` ${qStars}/${QS.length}`;
+  }; o.appendChild(b); });
+  $('#qfb').textContent = '看到什麼？霧？暗？黑點？';
+  $('#qnext').textContent = qi === QS.length - 1 ? '重新開始' : '下一題 ▶︎';
+}
+$('#qnext').onclick = () => { if (qi === QS.length - 1) { qi = 0; qStars = 0; $('#qstars').textContent = ''; } else qi++; renderQ(); };
+renderQ();
+
+/* 情境圖卡 */
+const FC = [
+  { i: 'bag', t: '藥袋要拿遠才看得清', a: 0, w: '老花，配眼鏡就好' },
+  { i: 'glasses', t: '換新眼鏡，還是霧霧的', a: 1, w: '可能是白內障' },
+  { i: 'lamp', t: '晚上看報要開亮燈', a: 0, w: '加一盞檯燈就好' },
+  { i: 'door', t: '門框直線變彎彎', a: 1, w: '黃斑部警訊，盡快看' },
+  { i: 'sun', t: '進屋要等一下才看到', a: 0, w: '常見老化，進門先停' },
+  { i: 'flash', t: '突然閃光、黑點變多', a: 1, w: '當天就醫！' }
+];
+const ANS = [['調整就好', 'ok'], ['看眼科', 'hospital']];
+let fStars = 0;
+function renderFlip() {
+  const f = $('#flip'); f.innerHTML = ''; fStars = 0; $('#fstars').textContent = '';
+  FC.forEach(c => { const d = el('div', 'fc', `<div class="pic">${icon(c.i)}</div><h4>${c.t}</h4><div class="bt"></div><p class="why"></p>`);
+    ANS.forEach(([a, ic], j) => { const b = el('button', '', icon(ic) + a); b.onclick = () => { const ok = j === c.a; d.classList.add('done', ok ? 'good' : 'bad'); if (ok) fStars++; d.querySelector('.why').textContent = `${ok ? '✓ 對！' : '✗ 是「' + ANS[c.a][0] + '」：'}${c.w}`; $('#fstars').textContent = '★'.repeat(fStars) + ` ${fStars}/${FC.length}`; }; d.querySelector('.bt').appendChild(b); });
+    f.appendChild(d); });
+}
+$('#freset').onclick = renderFlip; renderFlip();
+
+/* 提問練習 */
+const QQ = [
+  ['醫師', '這是老化，還是生病？', 'question'],
+  ['醫師', '多久要回來檢查？', 'cal'],
+  ['醫師', '什麼情況要馬上回來？', 'alert'],
+  ['醫師', '眼藥水要怎麼點？', 'drop'],
+  ['藥師', '藥袋字可以寫大一點嗎？', 'bag']
+];
+let qPick = null;
+const qb = $('#qbtns');
+QQ.forEach((q, i) => { const b = el('button', '', icon(q[2]) + `<span>${q[1]}</span>`); b.onclick = () => { qPick = i; renderBubble(); }; qb.appendChild(b); });
+function renderBubble() {
+  qb.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === qPick));
+  const bub = $('#bubble');
+  if (qPick == null) { bub.innerHTML = '<small>點一個，或說自己的問題</small>醫師，我想問……'; return; }
+  const [who, q] = QQ[qPick];
+  bub.innerHTML = `${recText ? `<small>${recText}</small>` : ''}${who}，我想問：<br>${q}`;
+}
+renderRec();
+}
+</script>
+</body>
+</html>
